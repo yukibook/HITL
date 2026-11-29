@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HITL デモ — 出張手配</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>HITL / フック / アクション 可視化デモ <small>出張手配</small></h1>
+    <div id="status" class="status">接続中…</div>
+  </header>
+
+  <main>
+    <nav class="pane sidebar">
+      <button id="new-chat" class="primary">＋ 新しいチャット</button>
+      <h2>チャット履歴</h2>
+      <ul id="chat-list" class="chat-list"></ul>
+    </nav>
+
+    <section class="pane center">
+      <div class="chat-head">
+        <h2 id="chat-title">新しいチャット</h2>
+        <span id="chat-status" class="badge"></span>
+      </div>
+
+      <div id="pending-wrap" hidden>
+        <h2>保留中の要求 <small>（無期限に待機・再起動後も保持）</small></h2>
+        <div id="pending"></div>
+      </div>
+
+      <div id="chat" class="chat"></div>
+
+      <div class="samples">
+        <span>サンプル指示:</span>
+        <button data-sample="a">(a) 情報不足 → 質問</button>
+        <button data-sample="b">(b) 条件完備 → 承認フロー</button>
+        <button data-sample="c">(c) 予算超過 → ブロック</button>
+      </div>
+      <form id="chat-form">
+        <textarea id="message" rows="3" placeholder="出張の依頼を入力（Ctrl+Enter で送信）。同じチャット内では会話の続きとして扱われます"></textarea>
+        <button id="send" type="submit" class="primary">送信</button>
+      </form>
+    </section>
+
+    <section class="pane right">
+      <div class="timeline-head">
+        <h2>イベントタイムライン <small>（このチャット）</small></h2>
+        <div class="legend">
+          <span class="k AGENT">AGENT</span><span class="k TOOL">TOOL</span><span class="k HOOK">HOOK</span>
+          <span class="k HITL">HITL</span><span class="k CHAT">CHAT</span><span class="k SYSTEM">SYSTEM</span>
+        </div>
+      </div>
+      <ol id="timeline" class="timeline"></ol>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
